@@ -1,0 +1,418 @@
+{
+    "debug": 1,
+    "base_path": "./test",
+    "topic_base": "/devices/owfs-",
+    "rescan_interval": 1000, // test.cpp runs its steps on rescans and places all other events between them
+
+    "devices": [
+
+    {
+    	"id" : ".*",
+        "poll_interval": 30000,
+        "time_stamp": 1, // timestamps will go to /controls/id/meta/ts in "ISODATE unixtsamp"
+        "retries": 4,
+        "grace_cycles": 5,
+        "persist": 1
+    },
+
+    {
+    	"id" : "99.00000000000.",
+    	"descr" : "test",
+        "poll_interval": 1000, // equal to rescan_interval: periodic polls stay in the middle between rescans
+        "controls": [
+    		{
+    			"name": "float-control",
+	            "data_type": "float", 
+    			"mqtt_name": "fltctrl",
+    			"mqtt_type": "temperature",
+    			"mqtt_order" : 1,
+    			"mqtt_units" : "gradesC",
+	            "changes_only": 1,
+
+	            "read": true, // flags can be booleans and numbers as well as strings
+	            "write": 0,
+
+                "read_fmt": "%f",
+                "publish_fmt": "%.2f",
+                "receive_fmt": "%f",
+                "write_fmt":  "%.2f",
+                "update_delay": 123,
+                "init_val": "0.0",
+                "mult": "3.2",
+                "div": "2.1",
+                "offset": "10.4"
+	        },
+    		{
+    			"name": "int-control",
+	            "data_type": "int", 
+    			"mqtt_name": "intctrl",
+    			"mqtt_type": "number",
+    			"mqtt_order" : 2,
+    			"mqtt_units" : "singles",
+	            "changes_only": 0,
+
+	            "read": "1",
+	            "write": "1",
+
+                "read_fmt": "%d",
+                "publish_fmt": "%04d",
+                "receive_fmt": "%d",
+                "write_fmt":  "%03d",
+                "update_delay": 250, 
+                "init_val": "456",   //!!!! should be string
+                "mult": "3",
+                "div": "2",
+                "offset": "10"
+	        },
+    		{
+    			"name": "txt-control",
+	            "data_type": "text", 
+    			"mqtt_name": "txtctrl",
+    			"mqtt_type": "msg",
+    			"mqtt_order" : 3,
+    			"mqtt_units" : "chars",
+	            "changes_only": 1,
+
+	            "read": "1",
+	            "write": "0",
+
+                "read_fmt": "%s",
+                "publish_fmt": "%.5s",
+                "mult": "7.5", // ignored
+                "div": "3",
+                "offset": "-10"
+	        },
+    		{
+    			"name": "int-control2",
+	            "data_type": "int", 
+    			"mqtt_name": "intctrl2",
+    			"mqtt_type": "number",
+    			"mqtt_order" : 4,
+    			"mqtt_units" : "singles",
+	            "changes_only": 0,
+
+	            "read": 1,
+	            "write": false,
+                "mult": 10 // scaling coefficients can be numbers as well as strings
+	        },
+    		{
+    			"name": "separate-control",
+	            "data_type": "int", 
+    			"mqtt_name": "intctrl4",
+    			"mqtt_type": "number4",
+    			"mqtt_order" : 5,
+    			"mqtt_units" : "ones3",
+	            "changes_only": 1,
+
+	            "read": "1",
+	            "write": "edge,sepctrl",
+
+                "update_delay": 250, 
+                "init_val": "0"
+	        }
+
+        ]
+    },
+    {
+    	"id" : "99.000000000001",
+    	"descr" : "testdefaults",
+        "poll_interval": 1000
+    },
+    {
+    	"id" : "99.000000000002",
+    	"descr" : "testoverride",
+        "poll_interval": 12000,
+        "time_stamp": 0,
+        "retries": 1,
+        "grace_cycles": 3,
+        "persist": 0,
+        "controls": [
+    		{
+    			"name": "float-control",
+	            "data_type": "float", 
+    			"mqtt_name": "fltctrl2",
+    			"mqtt_type": "temperature2",
+    			"mqtt_order" : 3,
+    			"mqtt_units" : "int",
+	            "changes_only": 0,
+
+	            "read": "1",
+	            "write": "1",
+
+                "read_fmt": "prefix%f",
+                "publish_fmt": "%.3f",
+                "receive_fmt": "%fsuffix",
+                "write_fmt":  "%.4f",
+                "update_delay": 234,
+                "init_val": "1.1",
+                "mult": 4.3,
+                "div": 5.6,
+                "offset": -1.7
+	        },
+    		{
+    			"name": "int-control",
+	            "data_type": "int", 
+    			"mqtt_name": "intctrl5", // intctrl2 is the mqtt_name of int-control2 of the template (see 99.00000000000a)
+    			"mqtt_type": "number2",
+    			"mqtt_order" : 1,
+    			"mqtt_units" : "ones",
+	            "changes_only": 0,
+
+	            "read": "1",
+	            "write": "1",
+
+                "read_fmt": "%dsuffix",
+                "publish_fmt": "%05d",
+                "receive_fmt": "prefix%d",
+                "write_fmt":  "%06d",
+                "update_delay": 456, 
+                "init_val": "567",
+                "mult": "4",
+                "div": "5",
+                "offset": "-1"
+	        },
+    		{
+    			"name": "txt-control",
+	            "data_type": "text", 
+    			"mqtt_name": "txtctrl",
+    			"mqtt_type": "msg",
+    			"mqtt_order" : 2,
+    			"mqtt_units" : "chars",
+	            "changes_only": 1,
+
+	            "read": "1",
+	            "write": "1"
+	        },
+    		{
+    			"name": "int-control3",
+	            "data_type": "int", 
+    			"mqtt_name": "intctrl3",
+    			"mqtt_type": "number3",
+    			"mqtt_order" : 4,
+    			"mqtt_units" : "ones2",
+	            "changes_only": 1,
+
+	            "read": "1",
+	            "write": "1",
+
+                "update_delay": 111, 
+                "init_val": "222",
+                "mult": "5",
+                "div": "6",
+                "offset": "-2"
+	        },
+    		{
+    			"name": "def-control",
+    			"mqtt_room": "Hall", 
+    			"mqtt_qos": 2,
+    			"mqtt_retain": 0,
+    			"mqtt_min": 3,
+	            "read": "1",
+	            "write": "1"
+	        }
+        ]
+    },
+
+    //
+    // Devices of the rescan scenario in test.cpp (TestDriverFS); ids start with "98." so that
+    // the "99.00000000000." template does not apply to them and readdir() lists them first
+    //
+    {
+    	"id" : "98.0000000000a1",
+    	"descr" : "stale poll",
+        "poll_interval": 3250, // the poll of the 1st activation comes ~750 msec after the reactivation at rescan 3
+        "time_stamp": 0,
+        "retries": 1,
+        "persist": 1,
+        "controls": [
+    		{
+    			"name": "rw",
+	            "data_type": "int",
+	            "changes_only": 0,
+	            "read": "1",
+	            "write": "1",
+                "init_val": "7"
+	        }
+        ]
+    },
+    {
+    	"id" : "98.0000000000b1",
+    	"descr" : "lost device",
+        "poll_interval": 60000,
+        "time_stamp": 0,
+        "retries": 1,
+        "grace_cycles": 1, // survives one missed rescan, deactivated on the second one
+        "persist": 0,
+        "controls": [
+    		{
+    			"name": "ro",
+	            "data_type": "int",
+	            "read": "1",
+	            "write": "0"
+	        }
+        ]
+    },
+
+    //
+    // Devices of the OWNET driver check in test.cpp (CheckOwnet): owserver is emulated by stub OWNET_* functions
+    // over the files in base_path. Ids start with "97." so that only the ".*" template applies to them;
+    // their files are removed before the rescan scenario
+    //
+    {
+    	"id" : "97.0000000000c1",
+    	"descr" : "ownet write-only",
+        "retries": 3,
+        "controls": [
+    		{
+    			"name": "wo", // write-only control without init_val comes first
+	            "data_type": "int",
+	            "read": "0",
+	            "write": "1"
+	        },
+    		{
+    			"name": "x-edge", // write-only separate switched control: its init_val is never written
+	            "data_type": "int",
+	            "read": "0",
+	            "write": "edge,x-sw",
+                "init_val": "1"
+	        }
+        ]
+    },
+    {
+    	"id" : "97.0000000000c2",
+    	"descr" : "ownet init and write-only",
+        "retries": 3,
+        "mqtt_qos": 1, // QoS of the controls without their own mqtt_qos
+        "mqtt_retain": 0, // retain flag of the values of the controls without their own mqtt_retain
+        "controls": [
+    		{
+    			"name": "a-rw", // read/write control with init_val
+	            "data_type": "int",
+	            "mqtt_max": 99.5, // limits are published as text: a real number
+	            "mqtt_min": "-0.25", // and a string
+	            "read": "1",
+	            "write": "1",
+                "init_val": "5"
+	        },
+    		{
+    			"name": "b-wo", // write-only control without init_val after a control with init_val
+	            "data_type": "int",
+	            "read": "0",
+	            "write": "1"
+	        },
+    		{
+    			"name": "c-txt", // read-only text control: values longer than the former 31-byte read buffer
+	            "data_type": "text",
+	            "mqtt_qos": 0, // own QoS lower than the one of the device
+	            "mqtt_retain": 1, // own retain flag other than the one of the device
+	            "read": "1",
+	            "write": "0"
+	        }
+        ]
+    },
+    {
+    	"id" : "97.0000000000d1",
+    	"descr" : "ownet disabled",
+        "disabled": 1, // found by the rescan, but ignored: no access, no mqtt topics, init_val is not written
+        "controls": [
+    		{
+    			"name": "a-rw",
+	            "data_type": "int",
+	            "read": "1",
+	            "write": "1",
+                "init_val": "9"
+	        }
+        ]
+    },
+
+    //
+    // Invalid scaling cases: every device below overrides a single coefficient of a control
+    // inherited from "99.00000000000." and has to be rejected with "Invalid scaling" error
+    //
+    {
+    	"id" : "99.000000000003",
+    	"descr" : "badscale int div zero",
+        "controls": [
+    		{
+    			"name": "int-control",
+                "div": "0"
+	        }
+        ]
+    },
+    {
+    	"id" : "99.000000000004",
+    	"descr" : "badscale int mult zero",
+        "controls": [
+    		{
+    			"name": "int-control",
+                "mult": "0"
+	        }
+        ]
+    },
+    {
+    	"id" : "99.000000000005",
+    	"descr" : "badscale int div fractional",
+        "controls": [
+    		{
+    			"name": "int-control",
+                "div": "2.5"
+	        }
+        ]
+    },
+    {
+    	"id" : "99.000000000006",
+    	"descr" : "badscale int offset not a number",
+        "controls": [
+    		{
+    			"name": "int-control",
+                "offset": "abc"
+	        }
+        ]
+    },
+    {
+    	"id" : "99.000000000007",
+    	"descr" : "badscale float div zero",
+        "controls": [
+    		{
+    			"name": "float-control",
+                "div": "0.0"
+	        }
+        ]
+    },
+    {
+    	"id" : "99.000000000008",
+    	"descr" : "badscale float mult decimal comma",
+        "controls": [
+    		{
+    			"name": "float-control",
+                "mult": "1,5"
+	        }
+        ]
+    },
+    {
+    	"id" : "99.000000000009",
+    	"descr" : "badscale float offset trailing garbage",
+        "controls": [
+    		{
+    			"name": "float-control",
+                "offset": "10x"
+	        }
+        ]
+    },
+
+    //
+    // Every control of a device has its own mqtt topics: the device below gives int-control the mqtt_name of
+    // int-control2 inherited from "99.00000000000.", so it has to be rejected
+    //
+    {
+    	"id" : "99.00000000000a",
+    	"descr" : "same mqtt_name of two controls",
+        "controls": [
+    		{
+    			"name": "int-control",
+    			"mqtt_name": "intctrl2"
+	        }
+        ]
+    }
+    ]
+}

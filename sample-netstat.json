@@ -1,0 +1,95 @@
+{
+    "debug": 1,
+    "base_path": "/sys/class/net",
+    "scan_mask": "*",
+    "topic_base": "/devices/nic-",
+    "rescan_interval": 10000,
+
+    "devices": [
+
+    {
+    	"id" : ".*",
+    	"descr" : "NIC %",
+        "poll_interval": 30000,
+        "time_stamp": 1,
+        "retries": 1,
+        "grace_cycles": 1,
+        "persist": 0,
+        "controls": [
+    		{
+    			"name": "statistics/rx_packets",
+	            "data_type": "int", 
+    			"mqtt_name": "rx",
+    			"mqtt_type": "number",
+	            "persist": 1, 
+	            "changes_only": 1,
+
+	            "read": 1,
+	            "write": 0
+	        },
+    		{
+    			"name": "statistics/rx_errors",
+	            "data_type": "int", 
+    			"mqtt_name": "rxerr",
+    			"mqtt_type": "number",
+	            "persist": 1, 
+	            "changes_only": 1,
+
+	            "read": 1,
+	            "write": 0
+	        },
+    		{
+    			"name": "statistics/tx_packets",
+	            "data_type": "int", 
+    			"mqtt_name": "tx",
+    			"mqtt_type": "number",
+	            "persist": 1, 
+	            "changes_only": 1,
+
+	            "read": 1,
+	            "write": 0
+	        },
+    		{
+    			"name": "statistics/tx_errors",
+	            "data_type": "int", 
+    			"mqtt_name": "txerr",
+    			"mqtt_type": "number",
+	            "persist": 1, 
+	            "changes_only": 1,
+
+	            "read": 1,
+	            "write": 0
+	        }
+        ]
+    },
+
+    {
+    	"id" : "ens33",
+        "poll_interval": 10000,
+        "controls": [
+    		{
+    			"name": "statistics/rx_bytes",
+	            "data_type": "int", 
+    			"mqtt_name": "rx",
+    			"mqtt_type": "number",
+	            "persist": 1, 
+	            "changes_only": 1,
+
+	            "read": 1,
+	            "write": 0
+	        },
+    		{
+    			"name": "statistics/tx_bytes",
+	            "data_type": "int", 
+    			"mqtt_name": "tx",
+    			"mqtt_type": "number",
+	            "persist": 1, 
+	            "changes_only": 1,
+
+	            "read": 1,
+	            "write": 0
+	        }
+        ]
+    }
+    ]
+}
